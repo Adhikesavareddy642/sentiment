@@ -1,0 +1,230 @@
+:root {
+  --bg: #f2efe8;
+  --panel: rgba(255, 252, 246, 0.88);
+  --ink: #1f2933;
+  --muted: #52606d;
+  --line: rgba(31, 41, 51, 0.1);
+  --accent: #d95d39;
+  --accent-dark: #b64a2b;
+  --success: #167c4b;
+  --shadow: 0 24px 80px rgba(23, 32, 42, 0.12);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Space Grotesk", sans-serif;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at top left, rgba(217, 93, 57, 0.18), transparent 30%),
+    radial-gradient(circle at bottom right, rgba(22, 124, 75, 0.14), transparent 28%),
+    linear-gradient(135deg, #f8f4ec 0%, #ebe4d8 100%);
+}
+
+.page {
+  width: min(960px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 56px 0 72px;
+}
+
+.hero {
+  margin-bottom: 28px;
+}
+
+.eyebrow {
+  margin: 0 0 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  font-size: 0.8rem;
+  color: var(--accent-dark);
+}
+
+h1 {
+  margin: 0;
+  max-width: 12ch;
+  font-size: clamp(2.5rem, 6vw, 4.8rem);
+  line-height: 0.95;
+}
+
+.subtitle {
+  max-width: 44rem;
+  margin: 16px 0 0;
+  color: var(--muted);
+  font-size: 1.05rem;
+  line-height: 1.6;
+}
+
+.panel {
+  padding: 28px;
+  border: 1px solid var(--line);
+  border-radius: 28px;
+  background: var(--panel);
+  backdrop-filter: blur(14px);
+  box-shadow: var(--shadow);
+}
+
+.label,
+.result-label {
+  display: block;
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+
+.text-input {
+  width: 100%;
+  min-height: 190px;
+  margin-top: 12px;
+  padding: 18px 20px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.72);
+  color: var(--ink);
+  font: inherit;
+  font-size: 1rem;
+  resize: vertical;
+}
+
+.text-input:focus {
+  outline: 2px solid rgba(217, 93, 57, 0.25);
+  border-color: rgba(217, 93, 57, 0.4);
+}
+
+.actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 18px;
+  flex-wrap: wrap;
+}
+
+button {
+  appearance: none;
+  border: 0;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 700;
+  transition: transform 160ms ease, opacity 160ms ease, background 160ms ease;
+}
+
+button:hover {
+  transform: translateY(-1px);
+}
+
+button:disabled {
+  opacity: 0.7;
+  cursor: wait;
+  transform: none;
+}
+
+.primary-button,
+.ghost-button {
+  padding: 14px 20px;
+  border-radius: 999px;
+}
+
+.primary-button {
+  background: var(--accent);
+  color: white;
+}
+
+.primary-button:hover {
+  background: var(--accent-dark);
+}
+
+.ghost-button {
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.7);
+  color: var(--ink);
+}
+
+.status-message {
+  min-height: 24px;
+  margin: 16px 0 0;
+  color: var(--muted);
+}
+
+.result-card {
+  margin-top: 24px;
+  padding: 22px;
+  border-radius: 24px;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.84), rgba(247, 240, 232, 0.92));
+  border: 1px solid var(--line);
+}
+
+.result-header {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  align-items: end;
+}
+
+#sentiment-value,
+#confidence-value {
+  margin: 8px 0 0;
+}
+
+#sentiment-value {
+  font-size: clamp(1.9rem, 4vw, 2.8rem);
+  text-transform: capitalize;
+}
+
+#confidence-value {
+  color: var(--success);
+  font-size: 1.8rem;
+}
+
+.score-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 18px;
+}
+
+.score-box {
+  padding: 16px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.7);
+  border: 1px solid var(--line);
+}
+
+.score-box span {
+  display: block;
+  color: var(--muted);
+  margin-bottom: 10px;
+}
+
+.score-box strong {
+  font-size: 1.35rem;
+}
+
+.hidden {
+  display: none;
+}
+
+@media (max-width: 720px) {
+  .page {
+    width: min(100% - 24px, 960px);
+    padding-top: 32px;
+  }
+
+  .panel {
+    padding: 20px;
+    border-radius: 22px;
+  }
+
+  .result-header,
+  .score-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .result-header {
+    display: grid;
+    align-items: start;
+  }
+}
